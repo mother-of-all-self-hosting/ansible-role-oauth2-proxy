@@ -42,6 +42,7 @@
               {{ oauth2_proxy_container_network }}
           register: oauth2_proxy_network_deletion_result
           changed_when: oauth2_proxy_container_network in oauth2_proxy_network_deletion_result.stdout
+          failed_when: oauth2_proxy_network_deletion_result.rc != 0 and 'not found' not in oauth2_proxy_network_deletion_result.stderr
 
     - name: Ensure OAuth2-Proxy path does not exist
       ansible.builtin.file:
