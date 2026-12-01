@@ -1,4 +1,5 @@
 # SPDX-FileCopyrightText: 2024 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2025-2026 Suguru Hirahara
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -76,6 +77,9 @@
     mode: "0644"
   register: oauth2_proxy_systemd_service_result
 
+- name: Determine whether OAuth2-Proxy container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether OAuth2-Proxy needs a restart
   ansible.builtin.set_fact:
     oauth2_proxy_restart_necessary: >-
@@ -86,4 +90,5 @@
         or oauth2_proxy_network_creation_result_ansible_module.changed | default(false)
         or oauth2_proxy_network_creation_result_command.changed | default(false)
         or oauth2_proxy_systemd_service_result.changed | default(false)
+        or oauth2_proxy_container_stale | bool
       }}
