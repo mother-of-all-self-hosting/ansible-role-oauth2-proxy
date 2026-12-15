@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -54,6 +54,10 @@ OAuth2-Proxy only makes sense between an identity provider and an application, a
 With those in place, the scenario checks that OAuth2-Proxy serves its health endpoint, renders the provider name, banner and footer that the role templated into its `env` file, withholds a protected path, proxies a path configured as unauthenticated through to the upstream, refuses an unauthenticated ForwardAuth request, and redirects a sign-in to the configured provider's authorization endpoint with the configured client ID.
 
 What the scenario deliberately does not cover is everything past that redirect. Completing a sign-in would mean issuing an ID token signed with a key OAuth2-Proxy can verify through JWKS, which the stub cannot do. Authenticated behavior — session cookies, the `X-Auth-Request-*` headers, and the `email-domain`, `allowed-groups` and `allowed-roles` restrictions — is therefore out of scope here and needs a real identity provider to test.
+
+### `default-stale-container`
+
+Tests that OAuth2-Proxy is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
